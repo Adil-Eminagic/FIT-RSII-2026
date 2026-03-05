@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using eCommerce.Services;
+using eCommerce.Model.SearchObjects;
 
 namespace eCommerce.WebAPI.Controllers;
 
@@ -15,7 +16,7 @@ namespace eCommerce.WebAPI.Controllers;
 [Route("[controller]")]
 public abstract class BaseCRUDController<TResponse, TSearch, TInsertRequest, TUpdateRequest, TService> 
     : BaseReadController<TResponse, TSearch, TService>
-    where TSearch : class
+    where TSearch : BaseSearchObject
     where TService : IBaseCRUDService<TResponse, TSearch, TInsertRequest, TUpdateRequest>
 {
     protected BaseCRUDController(TService service) : base(service)
